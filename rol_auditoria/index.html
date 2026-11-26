@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual de Usuario: Conteo Físico — Rol Auditoría</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- Barra Superior Minimalista -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-breadcrumb" title="Volver al Menú Principal de Manuales">
+        <span class="brand-icon">
+          <i class="mdi mdi-cube-outline"></i>
+        </span>
+        <span class="breadcrumb-text">
+          Inventario <i class="mdi mdi-chevron-right breadcrumb-sep"></i> <b>Conteo físico</b>
+        </span>
+      </a>
+
+      <div class="deck-progress-indicator">
+        <div class="progress-pills" id="progressPills">
+          <button type="button" class="progress-pill active" onclick="goToSlide(0)" title="1. Objetivo"></button>
+          <button type="button" class="progress-pill" onclick="goToSlide(1)" title="2. Acceso y Columnas"></button>
+          <button type="button" class="progress-pill" onclick="goToSlide(2)" title="3. Registro de Conteo"></button>
+          <button type="button" class="progress-pill" onclick="goToSlide(3)" title="4. Aplicación del Ajuste"></button>
+          <button type="button" class="progress-pill" onclick="goToSlide(4)" title="5. Reportes"></button>
+        </div>
+        <span class="progress-text" id="progressText">1 de 5</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="slide-viewport">
+
+      <!-- ==============================================
+           SECCIÓN 1: OBJETIVO DEL MÓDULO
+           ============================================== -->
+      <section class="slide-card active" id="slide-0" data-index="0">
+        <div class="slide-intro">
+          <div class="topic-badge">
+            <i class="mdi mdi-target"></i>
+            <span>OBJETIVO DEL MÓDULO</span>
+          </div>
+          <h1 class="slide-main-title">
+            Que el inventario del sistema coincida con lo que hay en el <span class="accent-text">almacén</span>
+          </h1>
+          <p class="slide-main-desc">
+            Registra el conteo físico de productos, compara las existencias reales contra las del sistema y consulta los ajustes en los reportes de inventario.
+          </p>
+        </div>
+
+        <div class="slide-section-label">Cómo funciona</div>
+
+        <div class="step-cards-grid">
+          <!-- Card 1 -->
+          <div class="step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box indigo">
+                <i class="mdi mdi-clipboard-text-outline"></i>
+              </div>
+            </div>
+            <h3 class="step-card-title">Conteo físico real</h3>
+            <p class="step-card-desc">
+              Levanta las cantidades reales en cada pasillo, anaquel o ubicación del almacén.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box emerald">
+                <i class="mdi mdi-scale-balance"></i>
+              </div>
+            </div>
+            <h3 class="step-card-title">Comparación automática</h3>
+            <p class="step-card-desc">
+              Odoo contrasta la cantidad teórica con lo contado y calcula la diferencia exacta.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="step-card">
+            <div class="step-card-top">
+              <div class="step-icon-box orange">
+                <i class="mdi mdi-file-document-check-outline"></i>
+              </div>
+            </div>
+            <h3 class="step-card-title">Auditoría y reportes</h3>
+            <p class="step-card-desc">
+              Confirma los ajustes y revisa la trazabilidad de los movimientos en los reportes oficiales.
+            </p>
+          </div>
+        </div>
+
+        <!-- Banner Oscuro "¿Por qué importa?" -->
+        <div class="dark-callout-banner">
+          <div class="dark-callout-icon">
+            <i class="mdi mdi-shield-check-outline"></i>
+          </div>
+          <div class="dark-callout-text">
+            <b>¿Por qué importa?</b> Si las existencias del sistema reflejan la realidad, las ventas, compras y el surtido se planean con datos confiables.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           SECCIÓN 2: ACCESO AL MÓDULO Y COLUMNAS (CON VIDEO)
+           ============================================== -->
+      <section class="slide-card" id="slide-1" data-index="1">
+        <div class="slide-intro">
+          <div class="topic-badge">
+            <i class="mdi mdi-folder-navigation-outline"></i>
+            <span>ACCESO Y NAVEGACIÓN</span>
+          </div>
+          <h1 class="slide-main-title">
+            Acceso al módulo y columnas de <span class="accent-text">Inventario Físico</span>
+          </h1>
+          <p class="slide-main-desc">
+            Sigue la ruta en Odoo e identifica los campos principales de la pantalla para realizar el conteo y la conciliación.
+          </p>
+        </div>
+
+        <div class="system-path-box">
+          <span class="system-path-label"><i class="mdi mdi-navigation"></i> Ruta en Odoo:</span>
+          <span class="path-step"><i class="mdi mdi-home-outline"></i> Menú Principal</span>
+          <i class="mdi mdi-chevron-right path-sep"></i>
+          <span class="path-step"><i class="mdi mdi-package-variant-closed"></i> Inventario</span>
+          <i class="mdi mdi-chevron-right path-sep"></i>
+          <span class="path-step"><i class="mdi mdi-cogs"></i> Operaciones</span>
+          <i class="mdi mdi-chevron-right path-sep"></i>
+          <span class="path-step target"><i class="mdi mdi-clipboard-list-outline"></i> Inventario físico</span>
+        </div>
+
+        <div class="slide-layout-2col">
+          <!-- Columna Izquierda: Fichas de Columnas -->
+          <div class="slide-col-content">
+            <div class="columns-grid">
+              <div class="column-card">
+                <div class="col-header"><span class="col-badge">Ubicación</span></div>
+                <h4><i class="mdi mdi-map-marker-outline"></i> Ubicación</h4>
+                <p>Ubicación física en el almacén donde se encuentra el producto.</p>
+              </div>
+
+              <div class="column-card">
+                <div class="col-header"><span class="col-badge">Artículo</span></div>
+                <h4><i class="mdi mdi-package-variant-closed"></i> Producto</h4>
+                <p>Nombre o clave del artículo inventariado.</p>
+              </div>
+
+              <div class="column-card">
+                <div class="col-header"><span class="col-badge">Trazabilidad</span></div>
+                <h4><i class="mdi mdi-barcode-scan"></i> Lote / Serie</h4>
+                <p>Identificador único (obligatorio si maneja lote o serie).</p>
+              </div>
+
+              <div class="column-card">
+                <div class="col-header"><span class="col-badge">Teórico</span></div>
+                <h4><i class="mdi mdi-database"></i> Cantidad a la mano</h4>
+                <p>Existencia teórica registrada actualmente en Odoo.</p>
+              </div>
+
+              <div class="column-card highlight-action">
+                <div class="col-header"><span class="col-badge editable"><i class="mdi mdi-pencil"></i> Captura Manual</span></div>
+                <h4 style="color: #065f46;"><i class="mdi mdi-clipboard-edit-outline"></i> Cantidad contada</h4>
+                <p><b>Existencia física real contada.</b> Campo editable de captura.</p>
+              </div>
+
+              <div class="column-card highlight-calc">
+                <div class="col-header"><span class="col-badge calc"><i class="mdi mdi-calculator"></i> Automático</span></div>
+                <h4 style="color: #0369a1;"><i class="mdi mdi-calculator"></i> Diferencia</h4>
+                <p><b>Cálculo del sistema:</b> Cantidad contada menos Cantidad a la mano.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Video Acceso -->
+          <div class="slide-col-video">
+            <div class="video-card">
+              <div class="video-bar">
+                <div class="window-controls">
+                  <span class="control-dot close"></span>
+                  <span class="control-dot min"></span>
+                  <span class="control-dot max"></span>
+                </div>
+                <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Acceso al Módulo</span>
+                <button type="button" class="btn-expand-video" onclick="expandVideo('video/acceso_modulo.mp4', '2. Acceso al Módulo y Columnas')">
+                  <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                </button>
+              </div>
+              <div class="video-media-wrap" onclick="expandVideo('video/acceso_modulo.mp4', '2. Acceso al Módulo y Columnas')">
+                <video src="video/acceso_modulo.mp4" playsinline preload="auto" id="video-slide-1" muted loop autoplay>
+                  Tu navegador no soporta video.
+                </video>
+                <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                <div class="video-placeholder" style="display:none;">
+                  <i class="mdi mdi-video-box"></i>
+                  <p>Video: Acceso y Columnas</p>
+                  <span class="hint">acceso_modulo.mp4 (Clic para ampliar)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-callout-banner">
+          <div class="dark-callout-icon">
+            <i class="mdi mdi-lock-outline"></i>
+          </div>
+          <div class="dark-callout-text">
+            <b>Regla de control interno:</b> Únicamente el campo <b>«Cantidad contada»</b> está habilitado para edición; el resto de columnas son informativas y protegidas por Odoo.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           SECCIÓN 3: CÓMO HACER REGISTROS (CASOS INTERACTIVOS A Y B)
+           ============================================== -->
+      <section class="slide-card" id="slide-2" data-index="2">
+        <div class="slide-intro">
+          <div class="topic-badge">
+            <i class="mdi mdi-pencil-box-multiple-outline"></i>
+            <span>REGISTRO DE CONTEO</span>
+          </div>
+          <h1 class="slide-main-title">
+            Cómo hacer registros en <span class="accent-text">Inventario Físico</span>
+          </h1>
+          <p class="slide-main-desc">
+            Selecciona la modalidad de captura según si el producto ya cuenta con registros previos o si es una existencia nueva en el almacén.
+          </p>
+        </div>
+
+        <!-- Selector Interactivo de Casos A y B -->
+        <div class="case-switcher-box">
+          <div class="case-switcher-title">
+            <i class="mdi mdi-layers-outline"></i> Selecciona la modalidad de registro:
+          </div>
+          <div class="case-toggle-buttons">
+            <button type="button" class="case-btn active" id="btnCaseA" onclick="selectCase('a')">
+              <div class="case-btn-icon"><i class="mdi mdi-package-variant-closed-check"></i></div>
+              <div class="case-btn-text">
+                <span class="case-name">Caso A: Producto Existente</span>
+                <span class="case-sub">Registro de conteo sobre artículo con existencia previa</span>
+              </div>
+            </button>
+
+            <button type="button" class="case-btn" id="btnCaseB" onclick="selectCase('b')">
+              <div class="case-btn-icon"><i class="mdi mdi-plus-box-outline"></i></div>
+              <div class="case-btn-text">
+                <span class="case-name">Caso B: Registro Nuevo</span>
+                <span class="case-sub">Creación de línea para producto o ubicación sin registro previo</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pestaña Caso A -->
+        <div class="case-tab-content active" id="tabCaseA">
+          <div class="slide-layout-2col">
+            <div class="slide-col-content">
+              <div class="case-card case-a">
+                <div class="case-header">
+                  <span class="step-pill indigo">Procedimiento</span>
+                  <h3>Registrar conteo de producto existente</h3>
+                </div>
+                <ul class="case-steps-list">
+                  <li>
+                    <span class="step-num-circle">1</span>
+                    <div><b>Busca el producto</b> o filtra por <b>Ubicación</b> (o utiliza el filtro <i>«Para contar»</i> si aplica).</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">2</span>
+                    <div>Haz clic en el campo <b>Cantidad contada</b> de la línea correspondiente.</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">3</span>
+                    <div><b>Captura la cantidad real</b> contada físicamente y presiona <code>Enter</code> o haz clic fuera para guardar.</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">4</span>
+                    <div>El sistema calculará automáticamente la columna <b>Diferencia</b>.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="slide-col-video">
+              <div class="video-card">
+                <div class="video-bar">
+                  <div class="window-controls">
+                    <span class="control-dot close"></span>
+                    <span class="control-dot min"></span>
+                    <span class="control-dot max"></span>
+                  </div>
+                  <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Caso A (Producto Existente)</span>
+                  <button type="button" class="btn-expand-video" onclick="expandVideo('video/registro_caso_a.mp4', '3. Caso A — Conteo Producto Existente')">
+                    <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                  </button>
+                </div>
+                <div class="video-media-wrap" onclick="expandVideo('video/registro_caso_a.mp4', '3. Caso A — Conteo Producto Existente')">
+                  <video src="video/registro_caso_a.mp4" playsinline preload="auto" id="video-caso-a" muted loop autoplay>
+                    Tu navegador no soporta video.
+                  </video>
+                  <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                  <div class="video-placeholder" style="display:none;">
+                    <i class="mdi mdi-video-box"></i>
+                    <p>Video: Caso A (Producto Existente)</p>
+                    <span class="hint">registro_caso_a.mp4 (Clic para ampliar)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña Caso B -->
+        <div class="case-tab-content" id="tabCaseB">
+          <div class="slide-layout-2col">
+            <div class="slide-col-content">
+              <div class="case-card case-b">
+                <div class="case-header">
+                  <span class="step-pill" style="background:#e0f2fe; color:#0284c7;">Procedimiento</span>
+                  <h3>Crear registro nuevo (sin existencia previa)</h3>
+                </div>
+                <ul class="case-steps-list">
+                  <li>
+                    <span class="step-num-circle">1</span>
+                    <div>Haz clic en el botón <b>Nuevo</b> (esquina superior izquierda de la pantalla).</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">2</span>
+                    <div><b>Ubicación:</b> Selecciona la ubicación física en el almacén.</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">3</span>
+                    <div><b>Producto:</b> Selecciona el producto correspondiente.</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">4</span>
+                    <div><b>Número de lote/serie:</b> Captúralo o créalo (obligatorio si maneja trazabilidad).</div>
+                  </li>
+                  <li>
+                    <span class="step-num-circle">5</span>
+                    <div><b>Cantidad contada:</b> Captura la existencia física real encontrada y guarda la línea.</div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="slide-col-video">
+              <div class="video-card">
+                <div class="video-bar">
+                  <div class="window-controls">
+                    <span class="control-dot close"></span>
+                    <span class="control-dot min"></span>
+                    <span class="control-dot max"></span>
+                  </div>
+                  <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Caso B (Registro Nuevo)</span>
+                  <button type="button" class="btn-expand-video" onclick="expandVideo('video/registro_caso_b.mp4', '3. Caso B — Registro Nuevo')">
+                    <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                  </button>
+                </div>
+                <div class="video-media-wrap" onclick="expandVideo('video/registro_caso_b.mp4', '3. Caso B — Registro Nuevo')">
+                  <video src="video/registro_caso_b.mp4" playsinline preload="auto" id="video-caso-b" muted loop>
+                    Tu navegador no soporta video.
+                  </video>
+                  <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                  <div class="video-placeholder" style="display:none;">
+                    <i class="mdi mdi-video-box"></i>
+                    <p>Video: Caso B (Registro Nuevo)</p>
+                    <span class="hint">registro_caso_b.mp4 (Clic para ampliar)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Oscuro Serie / Lote -->
+        <div class="dark-callout-banner">
+          <div class="dark-callout-icon">
+            <i class="mdi mdi-barcode-scan"></i>
+          </div>
+          <div class="dark-callout-text">
+            <b>Regla para productos sin serie:</b> No es posible modificar la serie de un registro existente. Para corregirlo: en la línea sin serie captura <b>Cantidad contada = 0</b> y luego crea una línea <b>Nueva</b> con el número de serie correcto.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           SECCIÓN 4: APLICACIÓN DEL AJUSTE DE INVENTARIO
+           ============================================== -->
+      <section class="slide-card" id="slide-3" data-index="3">
+        <div class="slide-intro">
+          <div class="topic-badge">
+            <i class="mdi mdi-check-decagram"></i>
+            <span>APLICACIÓN DEL AJUSTE</span>
+          </div>
+          <h1 class="slide-main-title">
+            Aplicar los ajustes contados a las existencias del <span class="accent-text">sistema</span>
+          </h1>
+          <p class="slide-main-desc">
+            Una vez verificado el conteo físico, el Auditor confirma los cambios en Odoo mediante dos modalidades de aplicación:
+          </p>
+        </div>
+
+        <div class="slide-layout-2col">
+          <!-- Columna Izquierda: Modalidades -->
+          <div class="slide-col-content">
+            <div class="apply-methods-grid">
+              <!-- Modalidad 1: Línea individual -->
+              <div class="apply-method-card single">
+                <div class="apply-method-header">
+                  <div class="apply-method-icon">
+                    <i class="mdi mdi-check"></i>
+                  </div>
+                  <div>
+                    <span class="step-pill indigo">Ajuste Individual</span>
+                    <h3>Aplicar una sola línea</h3>
+                  </div>
+                </div>
+                <p>Útil para confirmar ajustes puntuales producto por producto de manera inmediata.</p>
+                <div class="apply-action-step">
+                  <b>Acción:</b> Haz clic en el botón <span class="odoo-btn-mock single"><i class="mdi mdi-check"></i> Aplicar</span> al final de la fila.
+                </div>
+              </div>
+
+              <!-- Modalidad 2: Masiva -->
+              <div class="apply-method-card all">
+                <div class="apply-method-header">
+                  <div class="apply-method-icon">
+                    <i class="mdi mdi-check-all"></i>
+                  </div>
+                  <div>
+                    <span class="step-pill emerald">Ajuste Masivo</span>
+                    <h3>Aplicar todas las líneas contadas</h3>
+                  </div>
+                </div>
+                <p>Permite consolidar todos los conteos realizados bajo una sola referencia de inventario.</p>
+                <div class="apply-action-step">
+                  <b>Acción:</b> Clic en <span class="odoo-btn-mock all"><i class="mdi mdi-check-all"></i> Aplicar todo</span> → confirma la referencia → clic en <span class="odoo-btn-mock single"><i class="mdi mdi-check"></i> Aplicar</span>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Video Aplicación -->
+          <div class="slide-col-video">
+            <div class="video-card">
+              <div class="video-bar">
+                <div class="window-controls">
+                  <span class="control-dot close"></span>
+                  <span class="control-dot min"></span>
+                  <span class="control-dot max"></span>
+                </div>
+                <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Aplicación del Ajuste</span>
+                <button type="button" class="btn-expand-video" onclick="expandVideo('video/aplicar.mp4', '4. Aplicación del Ajuste de Inventario')">
+                  <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                </button>
+              </div>
+              <div class="video-media-wrap" onclick="expandVideo('video/aplicar.mp4', '4. Aplicación del Ajuste de Inventario')">
+                <video src="video/aplicar.mp4" playsinline preload="auto" id="video-slide-3" muted loop autoplay>
+                  Tu navegador no soporta video.
+                </video>
+                <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                <div class="video-placeholder" style="display:none;">
+                  <i class="mdi mdi-video-box"></i>
+                  <p>Video: Aplicación del Ajuste</p>
+                  <span class="hint">aplicar.mp4 (Clic para ampliar)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-callout-banner">
+          <div class="dark-callout-icon">
+            <i class="mdi mdi-information-outline"></i>
+          </div>
+          <div class="dark-callout-text">
+            <b>Nota sobre «Aplicar todo»:</b> Esta acción únicamente procesa y afecta las líneas que ya tienen una <b>Cantidad contada</b> capturada. Las líneas sin conteo se mantienen intactas en el sistema.
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================
+           SECCIÓN 5: CONSULTA EN REPORTES (CON SWITCHER Y VIDEOS)
+           ============================================== -->
+      <section class="slide-card" id="slide-4" data-index="4">
+        <div class="slide-intro">
+          <div class="topic-badge">
+            <i class="mdi mdi-file-chart-outline"></i>
+            <span>REPORTES DE INVENTARIO</span>
+          </div>
+          <h1 class="slide-main-title">
+            Cómo consultar los registros en los <span class="accent-text">reportes de Odoo</span>
+          </h1>
+          <p class="slide-main-desc">
+            Audita el historial de movimientos y valida las existencias consolidadas tras la confirmación de los ajustes.
+          </p>
+        </div>
+
+        <!-- Selector Interactivo de Reportes -->
+        <div class="case-switcher-box">
+          <div class="case-switcher-title">
+            <i class="mdi mdi-chart-box-outline"></i> Selecciona el tipo de consulta:
+          </div>
+          <div class="case-toggle-buttons">
+            <button type="button" class="case-btn active" id="btnReportA" onclick="selectReport('a')">
+              <div class="case-btn-icon"><i class="mdi mdi-history"></i></div>
+              <div class="case-btn-text">
+                <span class="case-name">Opción A: Historial de Ajustes</span>
+                <span class="case-sub">Trazabilidad por producto específico o reporte general de movimientos</span>
+              </div>
+            </button>
+
+            <button type="button" class="case-btn" id="btnReportB" onclick="selectReport('b')">
+              <div class="case-btn-icon"><i class="mdi mdi-clipboard-check-multiple-outline"></i></div>
+              <div class="case-btn-text">
+                <span class="case-name">Opción B: Existencias Actualizadas</span>
+                <span class="case-sub">Stock final disponible por producto y desglose por ubicación física</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pestaña Reporte Opción A -->
+        <div class="case-tab-content active" id="tabReportA">
+          <div class="slide-layout-2col">
+            <div class="slide-col-content">
+              <div class="report-card history">
+                <div class="report-header">
+                  <div class="report-icon"><i class="mdi mdi-history"></i></div>
+                  <div>
+                    <span class="step-pill indigo">Trazabilidad</span>
+                    <h3>A) Historial de ajustes aplicados</h3>
+                  </div>
+                </div>
+                <div class="report-options">
+                  <div class="report-option-row">
+                    <div class="report-option-title"><i class="mdi mdi-file-find-outline"></i> Opción 1: Por producto específico</div>
+                    <div class="report-option-desc">En la misma pantalla de <b>Inventario físico</b>, haz clic en el botón <b>Historial</b> al final de la línea del producto.</div>
+                  </div>
+                  <div class="report-option-row">
+                    <div class="report-option-title"><i class="mdi mdi-format-list-bulleted-type"></i> Opción 2: Reporte general de movimientos</div>
+                    <div class="report-option-desc">
+                      Ve a <b>Inventario → Reportes → Historial de movimientos</b>.<br>
+                      Puedes filtrar por <b>Producto</b>, <b>Ubicación</b>, <b>Fecha</b> o buscar <code>Ajuste de inventario</code> en la barra de búsqueda para ver fecha, lote/serie, origen/destino, cantidad y referencia.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-col-video">
+              <div class="video-card">
+                <div class="video-bar">
+                  <div class="window-controls">
+                    <span class="control-dot close"></span>
+                    <span class="control-dot min"></span>
+                    <span class="control-dot max"></span>
+                  </div>
+                  <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Historial de Ajustes</span>
+                  <button type="button" class="btn-expand-video" onclick="expandVideo('video/historial_trazabilidad.mp4', '5. Opción A — Historial de Ajustes')">
+                    <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                  </button>
+                </div>
+                <div class="video-media-wrap" onclick="expandVideo('video/historial_trazabilidad.mp4', '5. Opción A — Historial de Ajustes')">
+                  <video src="video/historial_trazabilidad.mp4" playsinline preload="auto" id="video-report-a" muted loop autoplay>
+                    Tu navegador no soporta video.
+                  </video>
+                  <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                  <div class="video-placeholder" style="display:none;">
+                    <i class="mdi mdi-video-box"></i>
+                    <p>Video: Historial de Ajustes</p>
+                    <span class="hint">historial_trazabilidad.mp4 (Clic para ampliar)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pestaña Reporte Opción B -->
+        <div class="case-tab-content" id="tabReportB">
+          <div class="slide-layout-2col">
+            <div class="slide-col-content">
+              <div class="report-card stock">
+                <div class="report-header">
+                  <div class="report-icon"><i class="mdi mdi-cube-check"></i></div>
+                  <div>
+                    <span class="step-pill emerald">Stock Final</span>
+                    <h3>B) Ver las existencias actualizadas</h3>
+                  </div>
+                </div>
+                <div class="report-options">
+                  <div class="report-option-row">
+                    <div class="report-option-title"><i class="mdi mdi-package-check"></i> Existencias por producto</div>
+                    <div class="report-option-desc">
+                      Ve a <b>Inventario → Reportes → Existencias</b>: Muestra la cantidad total disponible por producto después de los ajustes.
+                    </div>
+                  </div>
+                  <div class="report-option-row">
+                    <div class="report-option-title"><i class="mdi mdi-map-marker-multiple-outline"></i> Existencias por ubicación</div>
+                    <div class="report-option-desc">
+                      Ve a <b>Inventario → Reportes → Ubicaciones</b>: Muestra el detalle de existencias por cada ubicación física del almacén y por lote/serie.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slide-col-video">
+              <div class="video-card">
+                <div class="video-bar">
+                  <div class="window-controls">
+                    <span class="control-dot close"></span>
+                    <span class="control-dot min"></span>
+                    <span class="control-dot max"></span>
+                  </div>
+                  <span class="video-bar-title"><i class="mdi mdi-play-circle-outline"></i> Video: Existencias Actualizadas</span>
+                  <button type="button" class="btn-expand-video" onclick="expandVideo('video/stock_final.mp4', '5. Opción B — Existencias Actualizadas')">
+                    <i class="mdi mdi-arrow-expand-all"></i> Ampliar
+                  </button>
+                </div>
+                <div class="video-media-wrap" onclick="expandVideo('video/stock_final.mp4', '5. Opción B — Existencias Actualizadas')">
+                  <video src="video/stock_final.mp4" playsinline preload="auto" id="video-report-b" muted loop>
+                    Tu navegador no soporta video.
+                  </video>
+                  <div class="video-overlay-hint"><i class="mdi mdi-arrow-expand-all"></i> Clic para ampliar</div>
+                  <div class="video-placeholder" style="display:none;">
+                    <i class="mdi mdi-video-box"></i>
+                    <p>Video: Existencias Actualizadas</p>
+                    <span class="hint">stock_final.mp4 (Clic para ampliar)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dark-callout-banner">
+          <div class="dark-callout-icon">
+            <i class="mdi mdi-check-circle-outline"></i>
+          </div>
+          <div class="dark-callout-text">
+            <b>Auditoría Completa:</b> Cada ajuste aplicado queda documentado con fecha, usuario y referencia contable, y se refleja de inmediato en los reportes de existencias.
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Barra Inferior de Navegación -->
+    <footer class="deck-bottom-bar">
+      <button type="button" class="nav-btn-prev" id="btnPrevSlide" onclick="prevSlide()" disabled>
+        Anterior
+      </button>
+
+      <button type="button" class="nav-btn-next" id="btnNextSlide" onclick="nextSlide()">
+        Siguiente sección <i class="mdi mdi-arrow-right"></i>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Modal de Video Expandido (Pantalla Completa) -->
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <div class="video-modal-backdrop" onclick="closeExpandedVideo()"></div>
+    <div class="video-modal-dialog">
+      <div class="video-modal-bar">
+        <span class="video-modal-title" id="videoModalTitle"><i class="mdi mdi-video-box"></i> Video explicativo</span>
+        <button type="button" class="video-modal-close" onclick="closeExpandedVideo()" title="Cerrar vista ampliada (Esc)">
+          <i class="mdi mdi-close"></i> Cerrar
+        </button>
+      </div>
+      <div class="video-modal-player" id="videoModalPlayer">
+        <video id="modalVideoPlayer" controls playsinline></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script interactivo -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -78,7 +78,7 @@ header {
 
 main {
   flex: 1;
-  max-width: 860px;
+  max-width: 980px;
   width: 100%;
   margin: 0 auto;
   padding: 50px 24px 70px;
@@ -107,10 +107,10 @@ main {
   color: var(--text-muted);
 }
 
-/* Grid de Manuales Minimalista (2 tarjetas) */
+/* Grid de Manuales Minimalista (Responsive para 2 o 3 tarjetas) */
 .manuals-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 24px;
   width: 100%;
 }
