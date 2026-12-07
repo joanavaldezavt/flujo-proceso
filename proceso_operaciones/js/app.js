@@ -115,7 +115,7 @@ const steps = [
       "<b>Fecha programada:</b> Coloca la fecha y hora del día de <b>hoy</b>.",
       "<b>Vehículo y Chofer:</b><ul class=\"system-sublist\"><li>Selecciona un <b>Vehículo</b> de la lista (Odoo asigna automáticamente a su <b>Chofer</b> en el campo Chofer).</li><li><i>(Si aparece el aviso de \"Programación duplicada\", cierra el aviso, limpia el campo de Chofer y elige otro Vehículo disponible).</i></li></ul>",
       "<b>Vincular la Recolección:</b><ul class=\"system-sublist\"><li>En la tabla inferior, da clic en <b>Agregar una línea</b>.</li><li>En la ventana emergente (dejando el filtro <code>Transferir</code>), escribe el <b>Folio de la Cotización</b> (<code>S00088</code>) en el buscador y presiona <code>Enter</code>.</li><li>Selecciona el registro encontrado.</li></ul>",
-      "<b>Guardar y procesar:</b> Da clic en <b>Guardar</b> ➔ luego en <b>Confirmar</b> ➔ luego en <b>Validar</b>."
+      "<b>Guardar y procesar:</b> Da clic en <b>Guardar</b> ➔ luego en <b>Confirmar</b>."
     ],
     result: "Cada pedido queda asignado a una ruta de reparto.",
     video: "video/pt7.mp4",
@@ -132,7 +132,7 @@ const steps = [
     systemActionsTitle: "¿Qué hace paso a paso?",
     systemActions: [
       "<b>Búsqueda:</b> Busca el Traslado que deseas iniciar y da clic en él.",
-      "<b>Iniciar:</b> Da clic en el botón <b>Iniciar ruta</b>."
+      "<b>Iniciar:</b> Da clic en el botón <b>Validar</b>."
     ],
     result: "La ruta queda iniciada y el chofer puede comenzar las entregas.",
     video: "video/pt8.mp4",
